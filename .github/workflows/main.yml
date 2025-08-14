@@ -1,0 +1,28 @@
+name: JSON a artefacto
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      
+      - name: Crear archivo JSON desde texto
+        uses: devops-actions/json-to-file@v1.0.4
+        with:
+          json: |
+            {
+              "name": "pipelines",
+              "activity": 3,
+              "module": 2,
+              "isRequired": false
+            }
+          filename: archivo.json
+
+      - name: Subir archivo JSON como artefacto
+        uses: actions/upload-artifact@v4
+        with:
+          name: archivo-json
+          path: archivo.json
+          
